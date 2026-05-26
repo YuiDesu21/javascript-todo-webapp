@@ -1,14 +1,15 @@
 let present = 0;
 let absent;
-let students_total = 60;
+let studentsTotal = 60;
+let section = "Class A"
 
 function calculateAbsent() {
-    absent = students_total - present;
+    absent = studentsTotal - present;
 }
 
 calculateAbsent();
 
-console.log("Class A: 60 Students");
+console.log(section + ": 60 Students");
 
 if(present === 1) {
     console.log(present + " student is present.");
