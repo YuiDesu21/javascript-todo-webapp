@@ -26,3 +26,10 @@ if(present === 1) {
     console.log(absent + " students are absent.");
 }
 
+let isSunny = false
+
+if (!isSunny) {
+    console.log("It is CLOUDY!")
+} else {
+    console.log("It is SUNNY!")
+}
