@@ -1,0 +1,18 @@
+:root {
+    --bg: #111111;
+    --edge: #322E2E;
+    --scr: #C3B0B0;
+    --red: #E63946;
+    --blue: #1D4ED8;
+    --white: #FFFFFF;
+    --btn: #D9D9D9;
+    --text: black;
+}
+
+body {
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+
