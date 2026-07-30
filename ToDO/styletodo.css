@@ -153,7 +153,7 @@ main {
     gap: 1rem;
 }
 
-.buttons {
+.buttons, .buttons1 {
     border: none;
     border-radius: 16px;
     cursor: pointer;
@@ -170,14 +170,14 @@ main {
     border: none;
     padding: 0.25rem;
 }
-.save {
+.save, .save1 {
     font-family: 'Outfit', sans-serif;
     font-size: var(--body);
     background-color: var(--add);
     color: var(--secondaryText);
 }
 
-.cancel {
+.cancel, .cancel1 {
     font-family: 'Outfit', sans-serif;
     font-size: var(--body);
     background-color: var(--high);
@@ -222,16 +222,21 @@ main {
     font-weight: 500;
 }
 
-.del-img {
+.del-img, .edit-img {
     width: 40px;    
     height: 40px;
 }
 
-.del-btn {
+.del-btn, .edit-btn {
     padding: 0;
     border-style: none;
     cursor: pointer;
     
+}
+
+.card-button {
+    display: flex;
+    gap: 1rem;
 }
 
 .clock-img {

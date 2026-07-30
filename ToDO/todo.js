@@ -76,12 +76,17 @@ listButtons.append(saveButton, cancelButton);
 listFormCtr.append(listForm, priority);
 form.append(listFormCtr, listButtons);
 
+/* Source */
+
 let task = [];
 
 task = JSON.parse(localStorage.getItem("stored")) || []; 
 
+/* card */
+
 addButton.addEventListener("click", () => {
     console.log("Button Clicked!");
+    console.log(isEditFormOpen)
 
     if (task.length >= 3) return;
 
@@ -97,7 +102,6 @@ listFormCtr.addEventListener("submit", (egg) => {
         name: nameInput.value,
         time: timeInput.value,
         priority: document.querySelector('input[name="priority"]:checked').value,
-        type: "card"
     });
 
     nameInput.value = ""
@@ -109,9 +113,17 @@ listFormCtr.addEventListener("submit", (egg) => {
     localStorage.setItem("stored", JSON.stringify(task));
 });
 
+
 cancelButton.addEventListener("click", () => {
-    form.remove();
-});
+
+        if(!isEditFormOpen) {form.remove();} 
+    });
+
+/* Render Task */ 
+
+
+let isEditFormOpen = false;
+let originalTaskCard = null;
 
 function renderTask(taskItem) {
 
@@ -157,6 +169,9 @@ if (taskItem.priority === "low") {
     prio.style.backgroundColor = "#FF0000";
 }
 
+const cardButton = document.createElement("div");
+cardButton.className = "card-button";
+
 const deleteButton = document.createElement("button"); 
 deleteButton.className = "del-btn";
 
@@ -164,14 +179,83 @@ const deleteImg = document.createElement("img");
 deleteImg.src = "src/bin.png"
 deleteImg.className = "del-img";
 
+const editButton = document.createElement("button"); 
+editButton.className = "edit-btn";
+
+const editImg = document.createElement("img");
+editImg.src = "src/edit.png"
+editImg.className = "edit-img";
+
+
 taskCardTime.append(img, Time);
 taskCardMeta.append(taskCardTime, prio);
 deleteButton.appendChild(deleteImg);
+editButton.appendChild(editImg);
 taskDetails.append(taskCardName, taskCardMeta);
-taskCardCtr.append(taskCardCheckbox, taskDetails, deleteButton);
+cardButton.append(editButton, deleteButton);
+taskCardCtr.append(taskCardCheckbox, taskDetails, cardButton);
 
-deleteButton.addEventListener("click", () => {
+    /* EDIT */
+
+    editButton.addEventListener("click", () => {
+
+    if(isEditFormOpen) return;
+
+    isEditFormOpen = true;
+    console.log(isEditFormOpen)
+    originalTaskCard = taskCardCtr;
+
+    taskCardCtr.replaceWith(form);
+
     const index = task.indexOf(taskItem);
+    
+    const name = document.querySelector(".name");
+    name.value = taskItem.name;
+    const time = document.querySelector(".time");
+    time.value = taskItem.time;
+    
+    checkPriority(taskItem.priority);
+
+    /* Save Edit */
+
+    saveButton.className = "buttons1 save1";
+    saveButton.type = "button";
+    saveButton.removeAttribute("form");
+
+        saveButton.onclick = () => {
+            console.log(`success`)
+            
+
+            isEditFormOpen = false;
+
+            saveButton.className = "buttons save";
+            
+            saveButton.setAttribute("form", "listform")
+
+            cancelButton.className = "buttons cancel";
+        }
+
+
+
+    /* Cancel Edit */
+
+        cancelButton.addEventListener("click", () => {
+
+            if(isEditFormOpen && originalTaskCard) {
+                form.replaceWith(originalTaskCard);
+                isEditFormOpen = false;
+            } else {
+                console.log(isEditFormOpen)
+                isEditFormOpen = false;
+            }
+        });
+    });
+
+    /* Delete */
+
+    deleteButton.addEventListener("click", () => {
+    const index = task.indexOf(taskItem);
+
 
     if (index !== -1) {
         task.splice(index, 1);
@@ -180,14 +264,41 @@ deleteButton.addEventListener("click", () => {
     localStorage.setItem("stored", JSON.stringify(task));
     taskCardCtr.remove();
  
-})
+    });
+
 return taskCardCtr;
+
+/* Priority Edit */
+
+function checkPriority(priority) {
+    if(priority === low) {
+        const low = document.getElementById("priority-low");
+        low.checked = true;
+        } else if (priority === medium) {
+        const medium = document.getElementById("priority-medium");
+        medium.checked = true;
+        } else if (priority === high) {
+        const high = document.getElementById("priority=high");
+        high.checked = true;
+        }
+    }   
 }
 
 /* Render Tasks on load */
 
-    task.forEach( task => {
-        let card = renderTask(task);
 
-        list.insertBefore(card, add);
-    });
+
+
+task.forEach(element => {
+    let card = renderTask(element);
+
+    list.insertBefore(card, add);
+});
+
+function removeCard () {
+
+}
+
+
+console.log(task)
+
